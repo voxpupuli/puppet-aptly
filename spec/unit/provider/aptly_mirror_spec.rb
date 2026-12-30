@@ -272,7 +272,10 @@ describe Puppet::Provider::AptlyMirror::AptlyMirror do
         }
       end
 
-      before { allow(context).to receive(:notice).with("Editing mirror '#{name}' with changes: {:with_sources=>false}") }
+      before do
+        changes_text = { with_sources: false }.to_s
+        allow(context).to receive(:notice).with("Editing mirror '#{name}' with changes: #{changes_text}")
+      end
 
       it 'edits the resource' do
         allow(cli_helper).to receive(:mirror_edit).with(name, { with_sources: false }).and_return(true)
